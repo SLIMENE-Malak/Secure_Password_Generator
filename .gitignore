@@ -1,0 +1,55 @@
+# Python compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+*.env
+
+# IDE files
+.idea/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Database
+*.sqlite3
+*.db
+
+# Instance and uploads folder
+instance/
+uploads/
+
+# Cache
+*.cache
+*.egg-info/
+pip-wheel-metadata/
+wheels/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Test coverage reports
+.coverage
+htmlcov/
+.tox/
+
+# Pytest cache
+.pytest_cache/
+
+# Flask's debugger PIN (if any)
+flask_session/
+
+# Node.js files (if using npm for front-end assets)
+node_modules/
+dist/
+build/
+
+# Secrets
+secrets.json
