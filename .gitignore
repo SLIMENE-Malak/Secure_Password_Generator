@@ -53,3 +53,17 @@ build/
 
 # Secrets
 secrets.json
+# Ignore the .scannerwork directory
+.scannerwork/
+
+# Ignore all JSON files in the root directory
+*.json
+
+# Ignore Python bytecode and __pycache__ directories
+__pycache__/
+*.py[cod]
+
+# Ignore any __pycache__ files in subdirectories (services/, utils/, tests/)
+services/__pycache__/
+utils/__pycache__/
+tests/__pycache__/
