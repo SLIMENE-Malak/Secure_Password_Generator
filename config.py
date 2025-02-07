@@ -1,1 +1,2 @@
-DATABASE_NAME = 'password_manager.db'
+DATABASE_PATH = 'password_manager.db'
+

@@ -1,7 +1,7 @@
 import sqlite3
-
+from config import DATABASE_PATH
 def initialize_database():
-    conn = sqlite3.connect('password_manager.db')
+    conn = sqlite3.connect(DATABASE_PATH)
     cursor = conn.cursor()
 
     # Create passwords table
