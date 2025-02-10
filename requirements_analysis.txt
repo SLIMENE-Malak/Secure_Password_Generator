@@ -1,70 +1,92 @@
-Functional Requirements
-    Password Generation
-        FR1.1: The system shall provide an endpoint (POST /generate) that generates a secure password.
-        FR1.2: The generated password must comply with the current password policy (e.g., minimum length, required character types).
-        FR1.3: The system shall check the generated password against the Have I Been Pwned (HIBP) API to ensure it has not been compromised.
-        FR1.4: Once a safe password is generated, the system shall hash the password (using Argon2) and store the hash in the database, auto-generating a username if one is not provided.
-    Password Validation
-        FR2.1: The system shall provide an endpoint (POST /validate) that validates a given password against the current policy.
-        FR2.2: The validation must include a check to see if the password appears in known breaches via the HIBP API.
-    Password Hashing and Storage
-        FR3.1: The system shall provide an endpoint (POST /hash) to hash a provided password using the Argon2 algorithm.
-        FR3.2: The system shall store the resulting password hash in the database along with an auto-generated username (if not provided by the client).
-    Password Verification
-         The system shall provide an endpoint (POST /verify) that verifies a user-provided password by comparing it with a stored hash.
-    Policy Management
-        FR5.1: The system shall provide an endpoint (POST /update-policy) that allows an administrator or authorized client to update the password policy (e.g., minimum length, required character types, special characters).
-        FR5.2: The system shall retrieve the current password policy from the database when needed (e.g., during password generation or validation).
-    Health Check
-        6.1: The system shall provide an endpoint (GET /health) that returns a simple JSON message indicating the service status (e.g., {"status": "healthy"}).
-    Database Connection Management
-        FR7.1: The system shall establish a new database connection at the beginning of each request and properly close it after the request is processed.
-        FR7.2: The system shall use the SQLite database with a row factory that allows accessing columns by name.
-    Error Handling
-        : The system shall return JSON‑formatted error messages and appropriate HTTP status codes (e.g., 400 for bad requests, 500 for server errors) whenever an error occurs.
+Requirements Analysis
 
-Non‑Functional Requirements
-    Security
-        NF1.1: The system shall securely hash passwords using the Argon2 algorithm, ensuring resistance against common password cracking methods.
-        Supports FR1.4, FR3.1, and FR4.1
-        NF1.2: The system shall check all generated or provided passwords against the HIBP API to prevent the use of compromised passwords.
-        Supports FR1.3 and FR2.2
-        NF1.3: The system shall never store passwords in plaintext; only hashed versions are stored.
-        Supports FR1.4 and FR3.2
-    Performance
-        NF2.1: The system shall process password generation, validation, and storage requests with minimal latency (ideally under 1–2 seconds under normal load).
-        Supports FR1.1–FR1.4, FR2.1–FR2.2, and FR3.1–FR3.2
-        NF2.2: The system shall cache HIBP API responses (if implemented) to reduce network calls and improve response times.
-        Supports FR1.3 and FR2.2
-    Reliability and Availability
-        NF3.1: The system shall provide a health-check endpoint (GET /health) that confirms the service is running.
-        Supports FR6.1
-        NF3.2: The system shall handle errors gracefully and log all errors for later analysis.
-        Supports FR8.1 and overall system stability
-        NF3.3: Database connections shall be managed per request to avoid resource leaks.
-        Supports FR7.1 and FR7.2
-    Maintainability
-        NF4.1: The codebase shall be modularized into distinct components (e.g., password management, policy management, HIBP client) to facilitate easy updates and debugging.
-        Supports all FRs by making the code easier to update and maintain
-        NF4.2: The system shall include unit tests for all key functionalities.
-        Supports maintainability and ensures that FR1–FR8 continue to work as intended
-    Usability
-        NF5.1: The system’s API shall use JSON for all input and output, making it easy to integrate with client applications (such as Postman or web frontends).
-        Supports FR1–FR6
-        NF5.2: API endpoints and error messages shall be clearly documented so that clients understand how to use the service.
-        Supports usability for FR1–FR8
-    Scalability
-        NF6.1: The system shall be designed with a modular architecture to allow scaling (e.g., additional endpoints or services) as usage grows.
-        Supports FR1–FR8 by ensuring that the design can evolve with increasing demand
-        NF6.2: The system’s design shall support concurrent requests using Flask’s request context and proper database connection management.
-        Supports FR7.1 and FR7.2
-    Testability
-        NF7.1: The system shall be fully testable via automated unit tests and integration tests.
-        Supports all FRs by ensuring that each functional component can be independently verified
-        NF7.2: API endpoints shall be testable using tools like Postman.
-        Supports usability and verification of FR1–FR6
-    Documentation
-        NF8.1: The system shall include comprehensive documentation for all endpoints, including input parameters, expected outputs, and error codes.
-        Supports usability (NF5.2) and aids in the maintenance of FR1–FR8
-        NF8.2: Configuration and deployment steps shall be documented clearly to assist in setup and scaling.
-        Supports maintainability and scalability
+The Secure Password Management System is designed to meet stringent security objectives. It generates unpredictable passwords that comply with a dynamic policy, verifies them against known breaches, and securely stores only transformed representations of these passwords. These requirements form the foundation for all subsequent design and security decisions. A complete list of requirements is available in the Git repository under "requirements\_analysis.txt". \\
+
+Functional Requirements
+
+    Password Generation:
+    
+        FR1.1: The system shall provide a mechanism to generate a secure password.
+        FR1.2: The generated password must adhere to the current password policy.
+        FR1.3: The system shall verify that the generated password has not been compromised.
+        FR1.4: Once a secure password is generated, the system shall store a secure representation of the password, generating an identifier if necessary.
+    
+    Password Validation:
+    
+        FR2.1: The system shall provide a mechanism to validate a given password against the current policy.
+        FR2.2: The validation shall include a check to determine if the password appears in known breaches.
+    
+    Password Hashing and Storage:
+    
+        FR3.1: The system shall provide a mechanism to securely transform a password.
+        FR3.2: The system shall store the secure representation of the password along with an identifier.
+    
+    Password Verification:
+    
+        FR4: The system shall provide a mechanism to verify a password by comparing it with a stored secure representation.
+    
+    Policy Management:
+    
+        FR5.1: The system shall allow authorized users to update the password policy.
+        FR5.2: The system shall retrieve the current password policy as needed.
+    
+    Health Check:
+    
+        FR6.1: The system shall provide a mechanism to report its operational status.
+    
+    Database Connection Management:
+    
+        FR7.1: The system shall manage connections to its persistent storage for each operation.
+        FR7.2: The system shall use a persistent storage system that allows structured access to data.
+    
+    Error Handling:
+    
+        FR8: The system shall return appropriate error messages and status codes when errors occur.
+    
+
+
+Non-Functional Requirements
+
+    Security:
+    
+        NF1.1: The system shall securely transform passwords using a robust algorithm.
+        NF1.2: The system shall verify all generated or provided passwords against an external breach-checking mechanism.
+        NF1.3: The system shall never store passwords in their original form; only secure representations shall be stored.
+    
+    Performance:
+    
+        NF2.1: The system shall process password generation, validation, and storage operations with minimal delay.
+        NF2.2: The system shall implement measures to reduce latency in external interactions.
+    
+    Reliability and Availability:
+    
+        NF3.1: The system shall provide a mechanism to confirm its operational status.
+        NF3.2: The system shall handle errors gracefully and log them for analysis.
+        NF3.3: The system shall properly manage connections to persistent storage to prevent resource leaks.
+    
+    Maintainability:
+    
+        NF4.1: The system’s code shall be organized into modular components.
+        NF4.2: The system shall include tests for all key functionalities.
+    
+    Usability:
+    
+        NF5.1: The system’s interface shall use a standardized data format for communication.
+        NF5.2: The system’s interface and error messages shall be clearly documented.
+    
+    Scalability:
+    
+        NF6.1: The system shall be designed with a modular architecture to allow scaling as needed.
+        NF6.2: The system shall support concurrent operations through proper resource management.
+    
+    Testability:
+    
+        NF7.1: The system shall be fully testable via automated tests.
+        NF7.2: The system’s interface shall be testable using common testing tools.
+    
+    Documentation:
+    
+        NF8.1: The system shall include comprehensive documentation for its interface, including expected inputs, outputs, and error conditions.
+        NF8.2: The system’s configuration and deployment procedures shall be clearly documented.
+    
+
